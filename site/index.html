@@ -114,15 +114,14 @@
   .t-split::after{content:"⟷";position:absolute;top:50%;left:1px;margin-top:-21px;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.25)}
   .t-tag{position:absolute;top:12px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:rgba(28,28,30,.8);color:#fff;pointer-events:none}
   .t-tag.r{right:12px;background:var(--mustard);color:var(--ink)}
-  .t-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}
-  .t-tabs button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:.82rem;font-weight:600;line-height:1.2;padding:6px 4px;cursor:pointer}
-  .t-tabs button[aria-pressed=true],.t-seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .t-knob{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:0;padding:0;background:transparent;touch-action:none;cursor:ew-resize}
+  .t-knob::after{content:"⟷";position:absolute;inset:9px;border-radius:50%;background:#fff;border:3px solid var(--mustard);display:flex;align-items:center;justify-content:center;font-size:1.15rem;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .t-knob.v{cursor:ns-resize}.t-knob.v::after{transform:rotate(90deg)}
+  .t-seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .t-panel h3{font-size:1.45rem;margin-bottom:6px}
   .t-panel>p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-  .t-designs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
-  .t-designs p{grid-column:1/-1;margin:8px 0 0;font-weight:600;color:inherit}
-  .t-designs button{grid-column:span 2;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 0 6px;overflow:hidden;cursor:pointer;font-size:.8rem;font-weight:600}
-  .t-designs .kid{grid-column:span 3}
+  .t-designs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .t-designs button{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 0 6px;overflow:hidden;cursor:pointer;font-size:.8rem;font-weight:600}
   .t-designs button[aria-pressed=true]{border-color:var(--mustard);box-shadow:0 0 0 2px var(--mustard)}
   .t-designs canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px}
   .t-seg{display:flex;gap:6px;margin:0 0 14px}
@@ -130,7 +129,7 @@
   .t-panel input[type=range]{padding:0;height:36px;border:0;background:transparent;accent-color:var(--ink);margin-bottom:10px}
   .t-link{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:.9rem;min-height:44px;padding:0 4px}
   .t-link:disabled{opacity:.4}
-  .t-next{margin-top:14px}
+  .t-next{margin-top:6px}
   .t-small{font-size:.84rem;color:var(--muted);margin-top:14px}
   .t-msg{margin-top:14px;font-size:.95rem;font-weight:600;color:#8A2F1D}
   .t-msg:empty{display:none}
@@ -365,7 +364,11 @@
       <div class="t-app" id="t-app" hidden>
         <div class="t-stage" id="t-stage">
           <canvas id="t-canvas" role="img" aria-label="Your wall with the wallcovering preview"></canvas>
-          <svg id="t-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="7 5"/></svg>
+          <svg id="t-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+          <button type="button" class="t-knob" role="slider" aria-label="Left edge of the wall" aria-valuemin="0" aria-valuemax="100"></button>
+          <button type="button" class="t-knob" role="slider" aria-label="Right edge of the wall" aria-valuemin="0" aria-valuemax="100"></button>
+          <button type="button" class="t-knob v" role="slider" aria-orientation="vertical" aria-label="Top edge of the wall" aria-valuemin="0" aria-valuemax="100"></button>
+          <button type="button" class="t-knob v" role="slider" aria-orientation="vertical" aria-label="Bottom edge of the wall" aria-valuemin="0" aria-valuemax="100"></button>
           <button type="button" class="t-corner" aria-label="Top left corner of the wall. Use arrow keys to move."></button>
           <button type="button" class="t-corner" aria-label="Top right corner of the wall. Use arrow keys to move."></button>
           <button type="button" class="t-corner" aria-label="Bottom right corner of the wall. Use arrow keys to move."></button>
@@ -375,35 +378,29 @@
           <span class="t-tag" id="t-tagl" style="left:12px" hidden>Before</span><span class="t-tag r" id="t-tagr" hidden>After</span>
         </div>
         <div>
-          <div class="t-tabs" id="t-tabs">
-            <button type="button">Mark wall</button><button type="button">Pick design</button><button type="button">Touch up</button><button type="button">Compare</button>
-          </div>
           <div class="t-panel">
-            <h3>Drag the 4 dots to your wall's corners</h3>
-            <p>Include the part of the wall behind the furniture. You'll clear the furniture in a moment.</p>
-          </div>
-          <div class="t-panel" hidden>
-            <h3>Pick a design</h3>
-            <p>Already found your wallcovering? Upload a picture or screenshot of it.</p>
+            <h3 id="t-h">Slide the lines to the edges of your wall</h3>
+            <p id="t-hp">Then tap a design to see it on your wall.</p>
             <div class="t-designs" id="t-designs"></div>
-            <p class="t-small">Sample styles. We'll help you find a similar wallcovering (wallpaper, vinyl, fabric).</p>
-            <div class="t-row" style="margin-bottom:16px"><input class="file" type="file" accept="image/*" id="t-own"><label class="btn alt" for="t-own">Use my own wallcovering</label></div>
+            <div class="t-row" style="margin-bottom:16px"><button type="button" class="btn t-go">See before and after</button><input class="file" type="file" accept="image/*" id="t-own"><label class="btn alt" for="t-own">Use my own wallcovering</label></div>
             <div class="t-seg" id="t-mode"><button type="button">Repeating pattern</button><button type="button">One big mural</button></div>
             <div id="t-sizebox"><label for="t-size">Pattern size</label><input type="range" id="t-size" min="12" max="100" value="34"></div>
+            <p class="t-small">Sample styles. We'll help you find a similar wallcovering (wallpaper, vinyl, fabric).</p>
           </div>
           <div class="t-panel" hidden>
-            <h3>Clear the furniture</h3>
-            <p>We found what we could. Rub over anything the design is still covering, like a lamp or sofa.</p>
+            <h3>Touch up</h3>
+            <p>Rub over anything the design is covering by mistake, like a lamp or sofa.</p>
             <div class="t-seg" id="t-brush"><button type="button">Remove design</button><button type="button">Put it back</button></div>
             <label for="t-bsize">Brush size</label><input type="range" id="t-bsize" min="1" max="12" step=".5" value="4">
             <div class="t-row"><button type="button" class="t-link" id="t-undo">Undo</button><button type="button" class="t-link" id="t-auto">Find furniture again</button><button type="button" class="t-link" id="t-clear">Cover the whole wall</button></div>
+            <div class="t-row t-next"><button type="button" class="btn t-go">See before and after</button></div>
           </div>
           <div class="t-panel" hidden>
             <h3>Slide to compare</h3>
             <p>Like it? Save the picture and text it to us with your wall's height and width.</p>
             <button type="button" class="btn" id="t-save">Get my picture</button>
           </div>
-          <div class="t-row t-next"><button type="button" class="btn" id="t-next">Next: pick a design</button><button type="button" class="t-link" id="t-over">Use a different photo</button></div>
+          <div class="t-row t-next"><button type="button" class="t-link" id="t-back">Change wall or design</button><button type="button" class="t-link" id="t-touch">Design on your furniture? Touch up</button><button type="button" class="t-link" id="t-angle">My wall is at an angle</button><button type="button" class="t-link" id="t-over">Use a different photo</button></div>
           <p class="t-small">Preview only. Actual color, scale and fit may vary.</p>
         </div>
       </div>
@@ -561,7 +558,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var stage = $('t-stage'), view = $('t-canvas'), ctx = view.getContext('2d');
   var corners = [].slice.call(stage.querySelectorAll('.t-corner'));
-  var tabs = [].slice.call($('t-tabs').children), panels = [].slice.call(document.querySelectorAll('#try .t-panel'));
+  var knobs = [].slice.call(stage.querySelectorAll('.t-knob')), panels = [].slice.call(document.querySelectorAll('#try .t-panel'));
   var S = null, step = 0, own = null, queued = false, brushOut = true;
 
   function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
@@ -571,15 +568,11 @@
   /* ---------- sample designs ---------- */
   var DESIGNS = [
     { name: 'Tropical palm', src: 'images/designs/tropical-palm.jpg', size: 46 },
-    { name: 'Midnight peony', src: 'images/designs/midnight-peony.jpg', size: 34 },
     { name: 'Magnolia & birds', src: 'images/designs/magnolia-birds.jpg', size: 46 },
-    { name: 'Grasscloth', src: 'images/designs/grasscloth.jpg', size: 50 },
+    { name: 'Midnight peony', src: 'images/designs/midnight-peony.jpg', size: 34 },
     { name: 'Coastal sunrise', src: 'images/designs/coastal-sunrise.jpg', size: 60, mural: true },
-    { name: 'Gold marble', src: 'images/designs/gold-marble.jpg', size: 60, mural: true },
-    { name: 'Dreamy balloons', src: 'images/designs/dreamy-balloons.jpg', size: 60, kids: true },
-    { name: 'Woodland friends', src: 'images/designs/woodland-friends.jpg', size: 54, kids: true },
-    { name: 'Little champion', src: 'images/designs/little-champion.jpg', size: 54, kids: true },
-    { name: 'Lovely llamas', src: 'images/designs/lovely-llamas.jpg', size: 60, kids: true }
+    { name: 'Woodland friends', src: 'images/designs/woodland-friends.jpg', size: 54 },
+    { name: 'Dreamy balloons', src: 'images/designs/dreamy-balloons.jpg', size: 60 }
   ];
   var blank = mk(40, 30); blank.getContext('2d').fillStyle = '#EFE8DC'; blank.getContext('2d').fillRect(0, 0, 40, 30);
   function art(d) { return d.art || blank; }
@@ -646,12 +639,16 @@
   }
   function show() {
     ctx.globalAlpha = 1; ctx.drawImage(S.photo, 0, 0);
-    if (step === 3) { var sx = Math.round(S.split * S.w); if (sx < S.w) ctx.drawImage(S.out, sx, 0, S.w - sx, S.h, sx, 0, S.w - sx, S.h); }
-    else { ctx.globalAlpha = step === 0 ? .72 : 1; ctx.drawImage(S.out, 0, 0); ctx.globalAlpha = 1; }
+    if (step === 2) { var sx = Math.round(S.split * S.w); if (sx < S.w) ctx.drawImage(S.out, sx, 0, S.w - sx, S.h, sx, 0, S.w - sx, S.h); }
+    else { ctx.globalAlpha = S.moving ? .6 : 1; ctx.drawImage(S.out, 0, 0); ctx.globalAlpha = 1; }
   }
   function redraw() { if (queued || !S) return; queued = true; requestAnimationFrame(function () { queued = false; if (S) { paper(); show(); place(); } }); }
   function place() {
     corners.forEach(function (c, i) { c.style.left = S.quad[i][0] * 100 + '%'; c.style.top = S.quad[i][1] * 100 + '%'; });
+    [S.quad[0][0], S.quad[2][0], S.quad[0][1], S.quad[2][1]].forEach(function (v, i) { // round handles sit mid-line and never hang off the photo
+      var mid = i < 2 ? (S.quad[0][1] + S.quad[2][1]) / 2 : (S.quad[0][0] + S.quad[2][0]) / 2, k = knobs[i], on = function (p) { return 'clamp(24px,' + p * 100 + '%,calc(100% - 24px))'; };
+      k.style.left = on(i < 2 ? v : mid); k.style.top = on(i < 2 ? mid : v); k.setAttribute('aria-valuenow', Math.round(v * 100));
+    });
     $('t-lines').firstElementChild.setAttribute('points', S.quad.map(function (p) { return p[0] * 100 + ',' + p[1] * 100; }).join(' '));
     $('t-split').style.left = S.split * 100 + '%'; $('t-split').setAttribute('aria-valuenow', Math.round(S.split * 100));
   }
@@ -719,17 +716,53 @@
   $('t-over').addEventListener('click', function () { $('t-app').hidden = true; $('t-result').hidden = true; $('t-start').hidden = false; S = null; say(''); });
 
   /* ---------- steps ---------- */
-  var NEXT = ['Next: pick a design', 'Next: touch up', 'Next: compare'];
   function go(n) {
-    step = n; if (n > 0 && S.autoQuad !== JSON.stringify(S.quad)) autoMask();
-    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); }); panels.forEach(function (p, i) { p.hidden = i !== n; });
-    corners.forEach(function (c) { c.hidden = n !== 0; }); $('t-lines').style.display = n ? 'none' : ''; ['t-split', 't-tagl', 't-tagr'].forEach(function (i) { $(i).hidden = n !== 3; });
-    stage.classList.toggle('erase', n === 2); stage.classList.toggle('compare', n === 3);
-    $('t-next').hidden = n === 3; $('t-next').textContent = NEXT[n] || ''; if (n !== 3) $('t-result').hidden = true; redraw();
+    step = n; if (!S.noAuto && S.autoQuad !== JSON.stringify(S.quad)) autoMask();
+    panels.forEach(function (p, i) { p.hidden = i !== n; }); marks();
+    ['t-split', 't-tagl', 't-tagr'].forEach(function (i) { $(i).hidden = n !== 2; });
+    stage.classList.toggle('erase', n === 1); stage.classList.toggle('compare', n === 2);
+    $('t-back').hidden = n === 0; $('t-touch').hidden = n === 1; $('t-angle').hidden = n !== 0; if (n !== 2) $('t-result').hidden = true; redraw();
     if ($('t-app').getBoundingClientRect().top < 60) $('t-app').scrollIntoView({ block: 'start' });
   }
-  tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
-  $('t-next').addEventListener('click', function () { go(step + 1); });
+  function marks() { // four sliding lines, or four corner dots for a wall photographed at an angle
+    corners.forEach(function (c) { c.hidden = step !== 0 || !S.angle; }); knobs.forEach(function (k) { k.hidden = step !== 0 || !!S.angle; }); $('t-lines').style.display = step ? 'none' : '';
+    $('t-h').textContent = S.angle ? "Drag the 4 dots to your wall's corners" : 'Slide the lines to the edges of your wall';
+    $('t-angle').textContent = S.angle ? 'Go back to sliding lines' : 'My wall is at an angle';
+  }
+  [].forEach.call(document.querySelectorAll('#try .t-go'), function (b) { b.addEventListener('click', function () { go(2); }); });
+  $('t-back').addEventListener('click', function () { go(0); });
+  $('t-touch').addEventListener('click', function () { go(1); });
+  $('t-angle').addEventListener('click', function () {
+    S.angle = !S.angle; var q = S.quad;
+    if (!S.angle) box((q[0][0] + q[3][0]) / 2, (q[0][1] + q[1][1]) / 2, (q[1][0] + q[2][0]) / 2, (q[2][1] + q[3][1]) / 2);
+    marks(); settle(); $('t-app').scrollIntoView({ block: 'start' });
+  });
+
+  /* ---------- sliding lines ---------- */
+  function box(l, t, r, b) { S.quad = [[l, t], [r, t], [r, b], [l, b]]; }
+  function slide(i, v) { // 0 left, 1 right, 2 top, 3 bottom
+    var l = S.quad[0][0], t = S.quad[0][1], r = S.quad[2][0], b = S.quad[2][1], g = .15;
+    if (i === 0) l = clamp(v, 0, r - g); if (i === 1) r = clamp(v, l + g, 1); if (i === 2) t = clamp(v, 0, b - g); if (i === 3) b = clamp(v, t + g, 1);
+    box(l, t, r, b); redraw();
+  }
+  function edge(i) { return i < 2 ? S.quad[i * 2][0] : S.quad[i * 2 - 4][1]; }
+  function settle() { S.moving = false; if (!S.noAuto && S.autoQuad !== JSON.stringify(S.quad)) autoMask(); redraw(); }
+  function slider(el, pickLine) {
+    var i = -1, off = 0;
+    el.addEventListener('pointerdown', function (e) { if (!S) return; i = pickLine(e); if (i < 0) return; off = edge(i) - pos(e)[i < 2 ? 0 : 1]; S.moving = true; el.setPointerCapture(e.pointerId); e.stopPropagation(); redraw(); });
+    el.addEventListener('pointermove', function (e) { if (i >= 0 && S) slide(i, pos(e)[i < 2 ? 0 : 1] + off); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { el.addEventListener(n, function () { if (i < 0) return; i = -1; if (S) settle(); }); });
+  }
+  knobs.forEach(function (k, i) {
+    slider(k, function () { return i; });
+    k.addEventListener('keydown', function (e) { var d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (!d) return; e.preventDefault(); slide(i, edge(i) + d * .01); settle(); });
+  });
+  slider(stage, function (e) { // the line itself can be grabbed too; by touch only the side lines, so the page still scrolls
+    if (step !== 0 || S.angle) return -1;
+    var r = view.getBoundingClientRect(), p = pos(e), best = -1, near = 22;
+    for (var i = 0; i < (e.pointerType === 'mouse' ? 4 : 2); i++) { var d = Math.abs(p[i < 2 ? 0 : 1] - edge(i)) * (i < 2 ? r.width : r.height); if (d < near) { near = d; best = i; } }
+    return best;
+  });
 
   /* ---------- corners ---------- */
   function pos(e) { var r = view.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
@@ -742,20 +775,20 @@
     var grab = null;
     c.addEventListener('pointerdown', function (e) { var p = pos(e); grab = [S.quad[i][0] - p[0], S.quad[i][1] - p[1]]; c.setPointerCapture(e.pointerId); loupe(i); e.stopPropagation(); });
     c.addEventListener('pointermove', function (e) { if (!grab) return; var p = pos(e); setCorner(i, p[0] + grab[0], p[1] + grab[1]); loupe(i); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { grab = null; $('t-loupe').hidden = true; }); });
-    c.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); setCorner(i, S.quad[i][0] + d[0] * .008, S.quad[i][1] + d[1] * .008); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { if (grab && S) settle(); grab = null; $('t-loupe').hidden = true; }); });
+    c.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); setCorner(i, S.quad[i][0] + d[0] * .008, S.quad[i][1] + d[1] * .008); settle(); });
   });
 
   /* ---------- brush and compare, on the picture itself ---------- */
   var drag = null;
   function split(x) { S.split = clamp(x, 0, 1); show(); place(); }
   stage.addEventListener('pointerdown', function (e) {
-    if (!S || step < 2) return; var p = pos(e); stage.setPointerCapture(e.pointerId);
-    if (step === 3) { drag = true; split(p[0]); return; }
+    if (!S || step < 1) return; var p = pos(e); stage.setPointerCapture(e.pointerId);
+    if (step === 2) { drag = true; split(p[0]); return; }
     drag = { out: brushOut, r: S.w * $('t-bsize').value / 100, pts: [[p[0] * S.w, p[1] * S.h]] }; S.strokes.push(drag); dab(S.mask.getContext('2d'), drag, drag.pts[0], drag.pts[0]); readMask(); $('t-undo').disabled = false; redraw();
   });
   stage.addEventListener('pointermove', function (e) {
-    if (!drag || !S) return; var p = pos(e); if (step === 3) { split(p[0]); return; }
+    if (!drag || !S) return; var p = pos(e); if (step === 2) { split(p[0]); return; }
     var a = drag.pts[drag.pts.length - 1], b = [p[0] * S.w, p[1] * S.h]; drag.pts.push(b); dab(S.mask.getContext('2d'), drag, a, b);
     if (!queued) readMask(); redraw();
   });
@@ -763,16 +796,14 @@
   $('t-split').addEventListener('keydown', function (e) { var d = { ArrowLeft: -.04, ArrowRight: .04 }[e.key]; if (d) { e.preventDefault(); split(S.split + d); } });
   [].forEach.call($('t-brush').children, function (b, i) { b.setAttribute('aria-pressed', i === 0); b.addEventListener('click', function () { brushOut = i === 0; [].forEach.call($('t-brush').children, function (o, j) { o.setAttribute('aria-pressed', i === j); }); }); });
   $('t-undo').addEventListener('click', function () { S.strokes.pop(); rebuildMask(); redraw(); });
-  $('t-auto').addEventListener('click', function () { S.strokes = []; autoMask(); redraw(); });
-  $('t-clear').addEventListener('click', function () { S.strokes = []; S.auto = null; rebuildMask(); redraw(); });
+  $('t-auto').addEventListener('click', function () { S.strokes = []; S.noAuto = false; autoMask(); redraw(); });
+  $('t-clear').addEventListener('click', function () { S.strokes = []; S.auto = null; S.noAuto = true; rebuildMask(); redraw(); });
 
   /* ---------- designs ---------- */
   function drawDesigns() {
     var box = $('t-designs'); box.textContent = '';
-    var kids = false;
     (own ? [own] : []).concat(DESIGNS).forEach(function (d) {
-      if (d.kids && !kids) { kids = true; var hd = document.createElement('p'); hd.textContent = 'Nursery & kids'; box.appendChild(hd); }
-      var b = document.createElement('button'), c = mk(400, 300), a = art(d), s = Math.max(400 / a.width, 300 / a.height); b.type = 'button'; if (d.kids) b.className = 'kid';
+      var b = document.createElement('button'), c = mk(400, 300), a = art(d), s = Math.max(400 / a.width, 300 / a.height); b.type = 'button';
       c.getContext('2d').drawImage(a, (400 - a.width * s) / 2, (300 - a.height * s) / 2, a.width * s, a.height * s); b.appendChild(c); b.appendChild(document.createTextNode(d.name)); b._d = d;
       b.addEventListener('click', function () { pick(d); }); box.appendChild(b);
     });
