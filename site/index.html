@@ -119,8 +119,10 @@
   .t-tabs button[aria-pressed=true],.t-seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
   .t-panel h3{font-size:1.45rem;margin-bottom:6px}
   .t-panel>p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
-  .t-designs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
-  .t-designs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 0 6px;overflow:hidden;cursor:pointer;font-size:.8rem;font-weight:600}
+  .t-designs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .t-designs p{grid-column:1/-1;margin:8px 0 0;font-weight:600;color:inherit}
+  .t-designs button{grid-column:span 2;border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 0 6px;overflow:hidden;cursor:pointer;font-size:.8rem;font-weight:600}
+  .t-designs .kid{grid-column:span 3}
   .t-designs button[aria-pressed=true]{border-color:var(--mustard);box-shadow:0 0 0 2px var(--mustard)}
   .t-designs canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px}
   .t-seg{display:flex;gap:6px;margin:0 0 14px}
@@ -568,9 +570,13 @@
     { name: 'Tropical palm', src: 'images/designs/tropical-palm.jpg', size: 46 },
     { name: 'Midnight peony', src: 'images/designs/midnight-peony.jpg', size: 34 },
     { name: 'Magnolia & birds', src: 'images/designs/magnolia-birds.jpg', size: 46 },
-    { name: 'Natural grasscloth', src: 'images/designs/grasscloth.jpg', size: 50 },
+    { name: 'Grasscloth', src: 'images/designs/grasscloth.jpg', size: 50 },
     { name: 'Coastal sunrise', src: 'images/designs/coastal-sunrise.jpg', size: 60, mural: true },
-    { name: 'Gold marble', src: 'images/designs/gold-marble.jpg', size: 60, mural: true }
+    { name: 'Gold marble', src: 'images/designs/gold-marble.jpg', size: 60, mural: true },
+    { name: 'Dreamy balloons', src: 'images/designs/dreamy-balloons.jpg', size: 60, kids: true },
+    { name: 'Woodland friends', src: 'images/designs/woodland-friends.jpg', size: 54, kids: true },
+    { name: 'Little champion', src: 'images/designs/little-champion.jpg', size: 54, kids: true },
+    { name: 'Lovely llamas', src: 'images/designs/lovely-llamas.jpg', size: 60, kids: true }
   ];
   var blank = mk(40, 30); blank.getContext('2d').fillStyle = '#EFE8DC'; blank.getContext('2d').fillRect(0, 0, 40, 30);
   function art(d) { return d.art || blank; }
@@ -760,16 +766,18 @@
   /* ---------- designs ---------- */
   function drawDesigns() {
     var box = $('t-designs'); box.textContent = '';
+    var kids = false;
     (own ? [own] : []).concat(DESIGNS).forEach(function (d) {
-      var b = document.createElement('button'), c = mk(200, 150), a = art(d), s = Math.max(200 / a.width, 150 / a.height); b.type = 'button';
-      c.getContext('2d').drawImage(a, (200 - a.width * s) / 2, (150 - a.height * s) / 2, a.width * s, a.height * s); b.appendChild(c); b.appendChild(document.createTextNode(d.name)); b._d = d;
+      if (d.kids && !kids) { kids = true; var hd = document.createElement('p'); hd.textContent = 'Nursery & kids'; box.appendChild(hd); }
+      var b = document.createElement('button'), c = mk(400, 300), a = art(d), s = Math.max(400 / a.width, 300 / a.height); b.type = 'button'; if (d.kids) b.className = 'kid';
+      c.getContext('2d').drawImage(a, (400 - a.width * s) / 2, (300 - a.height * s) / 2, a.width * s, a.height * s); b.appendChild(c); b.appendChild(document.createTextNode(d.name)); b._d = d;
       b.addEventListener('click', function () { pick(d); }); box.appendChild(b);
     });
   }
   function pick(d) { S.design = d; S.size = d.size; S.mural = !!d.mural; syncDesign(); redraw(); }
   function syncDesign() {
     if (!$('t-designs').children.length) drawDesigns();
-    [].forEach.call($('t-designs').children, function (b) { b.setAttribute('aria-pressed', b._d === S.design); });
+    [].forEach.call($('t-designs').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b._d === S.design); });
     [].forEach.call($('t-mode').children, function (b, i) { b.setAttribute('aria-pressed', (i === 1) === S.mural); });
     $('t-sizebox').hidden = S.mural; $('t-size').value = S.size;
   }
