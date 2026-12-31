@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wall Theory Studio | Wallpaper &amp; Mural Installation | Brevard County, FL</title>
+<meta name="description" content="Wallpaper and peel-and-stick mural installation for homes and small offices. Serving Rockledge, Viera, Melbourne, Merritt Island, Cocoa Beach and the Space Coast.">
+<meta property="og:title" content="Wall Theory Studio | Wallpaper &amp; Mural Installation">
+<meta property="og:description" content="Wallpaper and mural installation for homes and small offices on the Space Coast.">
+<meta property="og:image" content="https://www.walltheorystudio.com/images/social-share.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C3629; --ink-2:#24432F; --mustard:#C2A15A; --mustard-soft:#F1E7D2;
+    --paper:#FAF3EC; --line:#E6DCCD; --muted:#66706A; --white:#fff;
+    --radius:14px; --max:1140px;
+  }
+  h1,h2,h3,.pkg .price,.step::before{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-.005em}
+  h2{font-size:clamp(2.2rem,4vw,3rem)!important}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  section{padding:88px 0}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+  h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:14px}
+  .eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mustard);margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px;font-size:1.08rem}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--mustard);background:var(--mustard);color:var(--ink);cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .15s ease, background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.5)}
+  .btn.ghost:hover{border-color:var(--white)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo img{height:52px;width:auto}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none}
+  .logo-mark{display:flex;align-items:flex-end;gap:3px;height:26px}
+  .logo-mark span{width:7px;background:var(--mustard);border-radius:2px}
+  .logo-mark span:nth-child(1){height:12px}.logo-mark span:nth-child(2){height:19px}.logo-mark span:nth-child(3){height:26px}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:.95rem}
+  .nav ul a{text-decoration:none;opacity:.85}
+  .nav ul a:hover{opacity:1;color:var(--mustard)}
+  .nav .btn{padding:9px 18px;font-size:.92rem}
+  @media(max-width:860px){.nav ul{display:none}}
+
+  /* Hero */
+  .hero{background:linear-gradient(90deg,rgba(28,54,41,.95) 0%,rgba(28,54,41,.84) 55%,rgba(28,54,41,.55) 100%),url(images/hero.jpg) center/cover,var(--ink);color:var(--white);padding:96px 0 110px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-60px;width:520px;height:520px;background:repeating-linear-gradient(90deg,rgba(194,161,90,.12) 0 38px,transparent 38px 54px);transform:skewX(-8deg);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1}
+  .hero h1{font-size:clamp(2.4rem,5.6vw,4.1rem);max-width:780px;margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:var(--mustard)}
+  .hero p{color:#CFCFCF;max-width:600px;font-size:1.15rem;margin-bottom:34px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .trust{display:flex;gap:30px;flex-wrap:wrap;margin-top:48px;color:#BDBDBD;font-size:.92rem}
+  .trust b{color:var(--white)}
+
+  /* Before / after */
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+  @media(max-width:1000px){.ba-grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:640px){.ba-grid{grid-template-columns:1fr}}
+  .ba .fallback{font-size:0!important}
+  .ba-info h3{font-size:1.4rem!important}
+  .pkg h3{font-size:1.5rem!important}
+  .step h3,.who-card h3{font-size:1.35rem!important}
+  .ba-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .ba{position:relative;aspect-ratio:4/3;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#ddd}
+  .ba .img{position:absolute;inset:0;background-size:cover;background-position:center}
+  .ba .before{filter:saturate(.85)}
+  .ba .after{clip-path:inset(0 0 0 50%)}
+  .ba .fallback{display:flex;align-items:center;justify-content:center;font-weight:600;color:rgba(0,0,0,.45);font-size:.95rem}
+  .ba .before.fallback{background:linear-gradient(135deg,#E9E6DF,#D6D2C8)}
+  .ba .after.fallback{background:repeating-linear-gradient(90deg,#1C3629 0 40px,#C2A15A 40px 52px,#F1E7D2 52px 92px);color:rgba(255,255,255,.9)}
+  .ba .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--white);transform:translateX(-50%);box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .ba .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .ba .tag{position:absolute;top:12px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:rgba(28,28,30,.8);color:var(--white)}
+  .ba .tag.l{left:12px}.ba .tag.r{right:12px;background:var(--mustard);color:var(--ink)}
+  .ba-info{padding:16px 18px}
+  .ba-info h3{font-size:1.08rem;margin-bottom:4px}
+  .ba-info p{color:var(--muted);font-size:.92rem}
+  .concept{display:inline-block;margin-top:8px;font-size:.74rem;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--mustard-soft);color:#7A5B00}
+  .note{margin-top:22px;font-size:.88rem;color:var(--muted)}
+
+  /* See it on your wall */
+  .try{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .try [hidden]{display:none!important}
+  .try button{font-family:inherit;color:inherit}
+  .try :focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+  .try .file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+  .try .file:focus-visible + label{outline:3px solid var(--mustard);outline-offset:2px}
+  .try label.btn{display:inline-block;font-size:1rem;margin:0}
+  .try .btn.alt{background:transparent;color:var(--ink)}
+  .t-start{position:relative;margin-top:34px;border:2px dashed var(--mustard);border-radius:var(--radius);background:var(--paper);padding:44px 24px;text-align:center}
+  .t-start.over{background:var(--mustard-soft)}
+  .t-start h3{font-size:1.6rem;margin-bottom:8px}
+  .t-start p{color:var(--muted);max-width:480px;margin:0 auto 20px}
+  .t-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .t-start .t-row{justify-content:center}
+  .t-app{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+    .t-stage{position:relative;width:fit-content;max-width:100%;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+  .t-stage.erase{touch-action:none;cursor:crosshair}
+  .t-stage.compare{cursor:ew-resize}
+  .t-stage>canvas{display:block;max-width:100%;max-height:68vh;width:auto;height:auto;border-radius:12px}
+  .t-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .t-corner{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border:0;background:transparent;touch-action:none;cursor:grab;padding:0}
+  .t-corner::after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--mustard);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+  .t-loupe{position:absolute;top:10px;width:112px;height:112px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.4);pointer-events:none}
+  .t-split{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;border:0;background:linear-gradient(#fff,#fff) center/3px 100% no-repeat;cursor:ew-resize;padding:0;touch-action:pan-y}
+  .t-split::after{content:"⟷";position:absolute;top:50%;left:1px;margin-top:-21px;width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .t-tag{position:absolute;top:12px;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600;background:rgba(28,28,30,.8);color:#fff;pointer-events:none}
+  .t-tag.r{right:12px;background:var(--mustard);color:var(--ink)}
+  .t-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}
+  .t-tabs button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:.82rem;font-weight:600;line-height:1.2;padding:6px 4px;cursor:pointer}
+  .t-tabs button[aria-pressed=true],.t-seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .t-panel h3{font-size:1.45rem;margin-bottom:6px}
+  .t-panel>p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+  .t-designs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .t-designs button{border:2px solid var(--line);border-radius:10px;background:#fff;padding:0 0 6px;overflow:hidden;cursor:pointer;font-size:.8rem;font-weight:600}
+  .t-designs button[aria-pressed=true]{border-color:var(--mustard);box-shadow:0 0 0 2px var(--mustard)}
+  .t-designs canvas{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:6px}
+  .t-seg{display:flex;gap:6px;margin:0 0 14px}
+  .t-seg button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:.88rem;font-weight:600;cursor:pointer}
+  .t-panel input[type=range]{padding:0;height:36px;border:0;background:transparent;accent-color:var(--ink);margin-bottom:10px}
+  .t-link{border:0;background:none;text-decoration:underline;cursor:pointer;font-size:.9rem;min-height:44px;padding:0 4px}
+  .t-link:disabled{opacity:.4}
+  .t-next{margin-top:14px}
+  .t-small{font-size:.84rem;color:var(--muted);margin-top:14px}
+  .t-msg{margin-top:14px;font-size:.95rem;font-weight:600;color:#8A2F1D}
+  .t-msg:empty{display:none}
+  .t-result{margin-top:30px;padding:24px;border-radius:var(--radius);background:var(--mustard-soft)}
+  .t-result h3{font-size:1.5rem;margin-bottom:6px}
+  .t-result img{border-radius:10px;margin:14px 0;max-height:70vh;-webkit-touch-callout:default}
+  @media(max-width:860px){.t-app{display:block}.t-stage{position:sticky;top:84px;z-index:5;margin-bottom:18px}.t-stage>canvas{max-height:44vh}}
+  .t-app,.t-result{scroll-margin-top:92px}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px}
+  @media(max-width:1000px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  .g-item{margin:0;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:#e9e2d6}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  .g-item:hover img{transform:scale(1.05)}
+  .g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(28,54,41,.85));color:#fff;font-size:.88rem;font-weight:600}
+  .g-item .biz{position:absolute;top:10px;left:10px;font-size:.7rem;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--mustard);color:var(--ink)}
+
+  /* Packages */
+  .packages{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px}
+  .pkg{border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;background:var(--paper);display:flex;flex-direction:column}
+  .pkg.feature{background:var(--ink);color:var(--white);border-color:var(--ink)}
+  .pkg h3{font-size:1.2rem;margin-bottom:6px}
+  .pkg .size{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+  .pkg.feature .size{color:#BDBDBD}
+  .pkg .price{font-size:2.1rem;font-weight:700;margin-bottom:16px}
+  .pkg .price small{font-size:.95rem;font-weight:500;opacity:.7}
+  .pkg ul{list-style:none;font-size:.94rem;flex:1}
+  .pkg li{padding:6px 0 6px 22px;position:relative}
+  .pkg li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:3px;background:var(--mustard);border-radius:2px}
+  .rates{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 30px;font-size:.95rem}
+  .rates div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:8px 0}
+  .rates span:last-child{font-weight:600}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;margin-top:40px;counter-reset:s}
+  .step{counter-increment:s}
+  .step::before{content:counter(s,decimal-leading-zero);display:block;font-size:2.4rem;font-weight:700;color:var(--mustard);margin-bottom:6px}
+  .step h3{font-size:1.1rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.95rem}
+
+  /* Who */
+  .who{background:var(--ink);color:var(--white)}
+  .who .lead{color:#BDBDBD}
+  .who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:40px}
+  .who-card{border:1px solid #33553F;border-radius:var(--radius);padding:24px;background:var(--ink-2)}
+  .who-card h3{font-size:1.1rem;margin-bottom:8px;color:var(--mustard)}
+  .who-card p{color:#CFCFCF;font-size:.94rem}
+
+  /* Area + FAQ */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  @media(max-width:860px){.two{grid-template-columns:1fr}}
+  #faq{scroll-margin-top:100px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .chips span{padding:7px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);font-size:.9rem}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--mustard);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:.95rem}
+
+  /* Quote */
+  .quote{background:var(--mustard-soft)}
+  .quote-box{background:var(--white);border-radius:20px;padding:40px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1.3fr;gap:44px}
+  @media(max-width:860px){.quote-box{grid-template-columns:1fr;padding:26px}}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  form .full{grid-column:1/-1}
+  label{font-size:.85rem;font-weight:600;display:block;margin-bottom:5px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:1rem;background:var(--paper)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--mustard);border-color:transparent}
+  textarea{min-height:100px;resize:vertical}
+  .form-msg{font-size:.92rem;margin-top:4px}
+    .contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn.alt{background:transparent}.nav .btn{white-space:nowrap}@media(max-width:480px){.logo img{height:40px}.nav .btn{padding:8px 14px;font-size:.85rem}}
+  .perks{list-style:none;margin-top:20px}
+  .perks li{padding:8px 0 8px 28px;position:relative}
+  .perks li::before{content:"✓";position:absolute;left:0;color:var(--mustard);font-weight:700}
+
+  footer{background:var(--ink);color:#BDBDBD;padding:44px 0;font-size:.92rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--mustard)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Wall Theory Studio home">
+      <img src="images/logo.png" alt="Wall Theory Studio">
+    </a>
+    <ul>
+      <li><a href="#transformations">Ideas</a></li>
+      <li><a href="#try">Try it</a></li>
+      <li><a href="#packages">Pricing</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#work">Who we help</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a href="#quote" class="btn">Free quote</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Space Coast · Wallpaper &amp; murals</span>
+      <h1>Walls worth <em>stopping</em> for. Professionally installed.</h1>
+      <p>Already picked your wallpaper or mural? We'll put it up. We install in homes and small offices across Brevard County. Text us a photo of your wall for a free quote.</p>
+      <div class="hero-ctas">
+        <a href="#quote" class="btn">Get a free quote</a>
+        <a href="#transformations" class="btn ghost">See ideas</a>
+      </div>
+      <div class="trust">
+        <span><b>Homes</b> &amp; small offices</span>
+        <span><b>Monday&ndash;Saturday</b>, 9 to 5</span>
+        <span><b>Peel-and-stick</b> &amp; traditional</span>
+        <span><b>Hablamos español</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="transformations">
+    <div class="wrap">
+      <span class="eyebrow">Before &amp; after</span>
+      <h2>Drag to see the difference</h2>
+      <p class="lead">One wall can change the whole room. Slide the handle to compare.</p>
+
+      <div class="ba-grid">
+        <div class="ba-card">
+          <div class="ba" data-before="images/concept-1-before.jpg" data-after="images/concept-1-after.jpg">
+            <div class="img before fallback">Before photo</div>
+            <div class="img after fallback">After photo</div>
+            <div class="handle"></div>
+            <span class="tag l">Before</span><span class="tag r">After</span>
+          </div>
+          <div class="ba-info">
+            <h3>Living room feature wall</h3>
+            <p>Soft botanical palm mural</p>
+            <span class="concept">Design concept · digital preview</span>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba" data-before="images/concept-2-before.jpg" data-after="images/concept-2-after.jpg">
+            <div class="img before fallback">Before photo</div>
+            <div class="img after fallback">After photo</div>
+            <div class="handle"></div>
+            <span class="tag l">Before</span><span class="tag r">After</span>
+          </div>
+          <div class="ba-info">
+            <h3>Primary bedroom</h3>
+            <p>Coastal sunset mural behind the bed</p>
+            <span class="concept">Design concept · digital preview</span>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba" data-before="images/concept-3-before.jpg" data-after="images/concept-3-after.jpg">
+            <div class="img before fallback">Before photo</div>
+            <div class="img after fallback">After photo</div>
+            <div class="handle"></div>
+            <span class="tag l">Before</span><span class="tag r">After</span>
+          </div>
+          <div class="ba-info">
+            <h3>Nursery</h3>
+            <p>Watercolor jungle animals</p>
+            <span class="concept">Design concept · digital preview</span>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba" data-before="images/concept-4-before.jpg" data-after="images/concept-4-after.jpg">
+            <div class="img before fallback">Before photo</div>
+            <div class="img after fallback">After photo</div>
+            <div class="handle"></div>
+            <span class="tag l">Before</span><span class="tag r">After</span>
+          </div>
+          <div class="ba-info">
+            <h3>Powder room</h3>
+            <p>Moody oversized florals</p>
+            <span class="concept">Design concept · digital preview</span>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba" data-before="images/concept-5-before.jpg" data-after="images/concept-5-after.jpg">
+            <div class="img before fallback">Before photo</div>
+            <div class="img after fallback">After photo</div>
+            <div class="handle"></div>
+            <span class="tag l">Before</span><span class="tag r">After</span>
+          </div>
+          <div class="ba-info">
+            <h3>Breakfast nook</h3>
+            <p>Hand-painted-style citrus mural</p>
+            <span class="concept">Design concept · digital preview</span>
+          </div>
+        </div>
+        <div class="ba-card">
+          <div class="ba" data-before="images/concept-6-before.jpg" data-after="images/concept-6-after.jpg">
+            <div class="img before fallback">Before photo</div>
+            <div class="img after fallback">After photo</div>
+            <div class="handle"></div>
+            <span class="tag l">Before</span><span class="tag r">After</span>
+          </div>
+          <div class="ba-info">
+            <h3>Florida sunroom</h3>
+            <p>Tropical hibiscus and palms</p>
+            <span class="concept">Design concept · digital preview</span>
+          </div>
+        </div>
+      </div>
+      <p class="note">Pictures labeled "design concept" are digital previews, not completed jobs. Real project photos will be added as installs are completed.</p>
+    </div>
+  </section>
+
+  <section id="try" class="try">
+    <div class="wrap">
+      <span class="eyebrow">Try it</span>
+      <h2>See it on your wall</h2>
+      <p class="lead">Add a photo of your room, pick a design or use a picture of your own wallpaper, and slide to compare.</p>
+
+      <div class="t-start" id="t-start">
+        <h3>Start with a photo of your wall</h3>
+        <p>Stand back, face the wall straight on, and get as much of it in the picture as you can.</p>
+        <div class="t-row">
+          <input class="file" type="file" accept="image/*" id="t-photo"><label class="btn" for="t-photo">Take or upload a photo</label>
+          <button type="button" class="btn alt" id="t-sample">Try our sample room</button>
+        </div>
+        <p class="t-small" style="margin-bottom:0">Your photo stays on your device. We only see it if you send it to us.</p>
+      </div>
+
+      <div class="t-app" id="t-app" hidden>
+        <div class="t-stage" id="t-stage">
+          <canvas id="t-canvas" role="img" aria-label="Your wall with the wallpaper preview"></canvas>
+          <svg id="t-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke" stroke-dasharray="7 5"/></svg>
+          <button type="button" class="t-corner" aria-label="Top left corner of the wall. Use arrow keys to move."></button>
+          <button type="button" class="t-corner" aria-label="Top right corner of the wall. Use arrow keys to move."></button>
+          <button type="button" class="t-corner" aria-label="Bottom right corner of the wall. Use arrow keys to move."></button>
+          <button type="button" class="t-corner" aria-label="Bottom left corner of the wall. Use arrow keys to move."></button>
+          <canvas class="t-loupe" id="t-loupe" width="224" height="224" hidden></canvas>
+          <button type="button" class="t-split" id="t-split" role="slider" aria-label="Compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden></button>
+          <span class="t-tag" id="t-tagl" style="left:12px" hidden>Before</span><span class="t-tag r" id="t-tagr" hidden>After</span>
+        </div>
+        <div>
+          <div class="t-tabs" id="t-tabs">
+            <button type="button">Mark wall</button><button type="button">Pick design</button><button type="button">Touch up</button><button type="button">Compare</button>
+          </div>
+          <div class="t-panel">
+            <h3>Drag the 4 dots to your wall's corners</h3>
+            <p>Include the part of the wall behind the furniture. You'll clear the furniture in a moment.</p>
+          </div>
+          <div class="t-panel" hidden>
+            <h3>Pick a design</h3>
+            <p>Already found your wallpaper? Upload a picture or screenshot of it.</p>
+            <div class="t-designs" id="t-designs"></div>
+            <div class="t-row" style="margin-bottom:16px"><input class="file" type="file" accept="image/*" id="t-own"><label class="btn alt" for="t-own">Use my own wallpaper</label></div>
+            <div class="t-seg" id="t-mode"><button type="button">Repeating pattern</button><button type="button">One big mural</button></div>
+            <div id="t-sizebox"><label for="t-size">Pattern size</label><input type="range" id="t-size" min="12" max="100" value="34"></div>
+          </div>
+          <div class="t-panel" hidden>
+            <h3>Clear the furniture</h3>
+            <p>We found what we could. Rub over anything the wallpaper is still covering, like a lamp or sofa.</p>
+            <div class="t-seg" id="t-brush"><button type="button">Remove wallpaper</button><button type="button">Put it back</button></div>
+            <label for="t-bsize">Brush size</label><input type="range" id="t-bsize" min="1" max="12" step=".5" value="4">
+            <div class="t-row"><button type="button" class="t-link" id="t-undo">Undo</button><button type="button" class="t-link" id="t-auto">Find furniture again</button><button type="button" class="t-link" id="t-clear">Cover the whole wall</button></div>
+          </div>
+          <div class="t-panel" hidden>
+            <h3>Slide to compare</h3>
+            <p>Like it? Save the picture and text it to us with your wall's height and width.</p>
+            <button type="button" class="btn" id="t-save">Get my picture</button>
+          </div>
+          <div class="t-row t-next"><button type="button" class="btn" id="t-next">Next: pick a design</button><button type="button" class="t-link" id="t-over">Use a different photo</button></div>
+          <p class="t-small">Preview only. Actual color, scale and fit may vary.</p>
+        </div>
+      </div>
+      <div class="t-result" id="t-result" tabindex="-1" hidden>
+        <h3>Your picture is ready</h3>
+        <p>On a phone, press and hold the picture to save it. Then text it to us at (918) 928-5799.</p>
+        <img id="t-out" alt="Before and after preview of your wall">
+        <div class="t-row"><button type="button" class="btn" id="t-share" hidden>Share picture</button><a class="btn alt" id="t-down" download="my-wall-preview.jpg">Download</a><a class="btn alt" href="sms:+19189285799?&amp;body=Hi!%20I%20made%20a%20wall%20preview%20on%20your%20website%20and%20would%20like%20a%20quote.">Text us</a></div>
+      </div>
+      <p class="t-msg" id="t-msg" role="status"></p>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <div class="wrap">
+      <span class="eyebrow">More ideas</span>
+      <h2>Any room. Any business.</h2>
+      <p class="lead">Entryways, stairways, bathrooms, offices, gyms and cafés. If it has a wall, send us a photo.</p>
+      <div class="gallery">
+        <figure class="g-item"><img src="images/gallery/entryway.jpg" alt="Entryway with neutral pampas and palm wallpaper" loading="lazy"><figcaption>Entryway</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/laundry.jpg" alt="Laundry room with lemon botanical wallpaper" loading="lazy"><figcaption>Laundry room</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/staircase.jpg" alt="Staircase with ocean wave mural" loading="lazy"><figcaption>Staircase</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/teen-bedroom.jpg" alt="Teen bedroom with pastel sunset clouds mural" loading="lazy"><figcaption>Teen bedroom</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/guest-bedroom.jpg" alt="Guest bedroom with beach boardwalk mural" loading="lazy"><figcaption>Guest bedroom</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/bathroom.jpg" alt="Bathroom with underwater coral reef and sea turtle mural" loading="lazy"><figcaption>Spa bathroom</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/cafe.jpg" alt="Café with large tropical botanical mural" loading="lazy"><span class="biz">Business</span><figcaption>Café</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/fitness-studio.jpg" alt="Fitness studio with bold diagonal stripe mural" loading="lazy"><span class="biz">Business</span><figcaption>Fitness studio</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/dental-office.jpg" alt="Dental office waiting room with tropical beach mural" loading="lazy"><span class="biz">Business</span><figcaption>Dental office</figcaption></figure>
+        <figure class="g-item"><img src="images/gallery/media-room.jpg" alt="Media room with galaxy mural" loading="lazy"><figcaption>Media room</figcaption></figure>
+      </div>
+      <p class="note">All gallery images are design concepts (digital previews).</p>
+    </div>
+  </section>
+
+  <section id="packages" class="packages">
+    <div class="wrap">
+      <span class="eyebrow">Pricing</span>
+      <h2>You pick the wallpaper. We put it up.</h2>
+      <p class="lead">Prices are for installation when you supply the wallpaper or mural. You'll get a firm quote before we start.</p>
+      <div class="pkg-grid">
+        <div class="pkg"><h3>Accent Wall</h3><div class="size">Up to 80 sq ft</div><div class="price"><small>from</small> $400</div><ul><li>Bedroom, living room or entry</li><li>Peel-and-stick or traditional</li><li>Cleanup included</li></ul></div>
+        <div class="pkg feature"><h3>Nursery or Kids' Room</h3><div class="size">Up to 120 sq ft</div><div class="price"><small>from</small> $600</div><ul><li>Murals and patterned wallpaper</li><li>Careful pattern matching</li><li>Cleanup included</li></ul></div>
+        <div class="pkg"><h3>Office or Salon Wall</h3><div class="size">Reception areas &amp; photo walls</div><div class="price">Free quote</div><ul><li>Small offices, salons and studios</li><li>Commercial wallcovering experience</li><li>Scheduled around your business</li></ul></div>
+      </div>
+      <div class="rates">
+        <div><span>Installation</span><span>from $5 / sq ft</span></div>
+        <div><span>Minimum job</span><span>$250</span></div>
+        <div><span>Wall repair or prep</span><span>Quoted by wall</span></div>
+        <div><span>Need help finding a mural?</span><span>Ask us</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2>From photo to finished wall</h2>
+      <div class="steps">
+        <div class="step"><h3>Send a photo</h3><p>Text us your wall, rough measurements, and a link or picture of the wallpaper.</p></div>
+        <div class="step"><h3>Get your quote</h3><p>We reply with a price and answer your questions.</p></div>
+        <div class="step"><h3>We check the wall</h3><p>We look at texture, paint and repairs so there are no surprises.</p></div>
+        <div class="step"><h3>We install</h3><p>We hang it, trim it and clean up when we're done.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who" id="work">
+    <div class="wrap">
+      <span class="eyebrow">Who we work with</span>
+      <h2>Walls that work as hard as you do</h2>
+      <p class="lead">From one accent wall to a whole reception area.</p>
+      <div class="who-grid">
+        <div class="who-card"><h3>Homeowners</h3><p>Accent walls, nurseries, bedrooms, powder rooms and home offices.</p></div>
+        <div class="who-card"><h3>Small offices &amp; salons</h3><p>Reception areas, treatment rooms and photo walls.</p></div>
+        <div class="who-card"><h3>Designers &amp; stagers</h3><p>An installer you can call when your client's wallpaper arrives.</p></div>
+        <div class="who-card"><h3>Vacation rentals</h3><p>Feature walls for Airbnb hosts, scheduled between guests.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <div>
+        <span class="eyebrow">Service area</span>
+        <h2>Proudly serving the Space Coast</h2>
+        <p class="lead">Based in Rockledge. We install in homes and small offices across Brevard County.</p>
+        <div class="chips"><span>Rockledge</span><span>Viera</span><span>Cocoa</span><span>Merritt Island</span><span>Cocoa Beach</span><span>Melbourne</span></div>
+        <p class="note">Somewhere else in Brevard? Text us and ask.</p>
+      </div>
+      <div id="faq">
+        <span class="eyebrow">FAQ</span>
+        <h2>Good questions</h2>
+        <details><summary>Will it work on textured walls?</summary><p>Many Florida walls have texture. Peel-and-stick can lift on heavy texture, so we inspect your walls first and recommend the right material, sometimes a paste-applied wallpaper that holds up better.</p></details>
+        <details><summary>Is it removable?</summary><p>Peel-and-stick is designed to be removable. How cleanly it comes off depends on your paint and wall condition, so we'll talk through the options for your walls.</p></details>
+        <details><summary>How long does it take?</summary><p>It depends on the wall and the pattern. We'll give you a time estimate with your quote.</p></details>
+        <details><summary>Do you sell the wallpaper?</summary><p>You choose and buy the wallpaper, and we install it. If you need help finding a mural, ask us. Check with us on how much to order before you buy.</p></details>
+        <details><summary>What do you need for a quote?</summary><p>A photo of the wall, the height and width, your city, and a link or picture of the wallpaper.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="quote" class="quote">
+    <div class="wrap">
+      <div class="quote-box">
+        <div>
+          <span class="eyebrow">Free quote</span>
+          <h2>Tell us about your wall</h2>
+          <p class="lead">Text or email us and we'll get back to you with a price. Se habla español.</p>
+          <div class="contact"><a class="btn" href="sms:+19189285799">Text (918) 928-5799</a><a class="btn alt" href="tel:+19189285799">Call</a><a class="btn alt" href="mailto:hello@walltheorystudio.com?subject=Wallpaper%20quote">Email us</a></div>
+        </div>
+        <div><h3>What to send</h3><ul class="perks"><li>A photo of the wall</li><li>Height and width</li><li>A link or picture of your wallpaper</li><li>Your city</li></ul></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:#fff">Wall Theory Studio</b><br>Wallpaper &amp; mural installation · Rockledge, FL</div>
+    <div><a href="tel:+19189285799">(918) 928-5799</a> · <a href="mailto:hello@walltheorystudio.com">hello@walltheorystudio.com</a></div>
+    <div>© <span id="yr"></span> Wall Theory Studio</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Before/after sliders: load images if present, otherwise keep placeholders
+  document.querySelectorAll('.ba').forEach(function (ba) {
+    ['before', 'after'].forEach(function (side) {
+      var src = ba.dataset[side], el = ba.querySelector('.' + side);
+      var test = new Image();
+      test.onload = function () { el.style.backgroundImage = 'url(' + src + ')'; el.classList.remove('fallback'); el.textContent = ''; };
+      test.src = src;
+    });
+    var after = ba.querySelector('.after'), handle = ba.querySelector('.handle'), dragging = false;
+    function setPos(clientX) {
+      var r = ba.getBoundingClientRect();
+      var p = Math.min(100, Math.max(0, (clientX - r.left) / r.width * 100));
+      after.style.clipPath = 'inset(0 0 0 ' + p + '%)';
+      handle.style.left = p + '%';
+    }
+    ba.addEventListener('pointerdown', function (e) { dragging = true; ba.setPointerCapture(e.pointerId); setPos(e.clientX); });
+    ba.addEventListener('pointermove', function (e) { if (dragging) setPos(e.clientX); });
+    ba.addEventListener('pointerup', function () { dragging = false; });
+    ba.addEventListener('pointercancel', function () { dragging = false; });
+  });
+
+</script>
+<script>
+// See it on your wall: everything runs in the visitor's browser, nothing is uploaded.
+(function () {
+  var SAMPLE = 'images/concept-1-before.jpg', MAX = 1200;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('t-stage'), view = $('t-canvas'), ctx = view.getContext('2d');
+  var corners = [].slice.call(stage.querySelectorAll('.t-corner'));
+  var tabs = [].slice.call($('t-tabs').children), panels = [].slice.call(document.querySelectorAll('#try .t-panel'));
+  var S = null, step = 0, own = null, queued = false, brushOut = true;
+
+  function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function say(t) { $('t-msg').textContent = t || ''; }
+
+  /* ---------- sample designs, drawn in code ---------- */
+  function wrapDraw(c, fn) { // repeats artwork over the edges so the tile is seamless
+    var g = c.getContext('2d');
+    for (var i = -1; i < 2; i++) for (var j = -1; j < 2; j++) { g.save(); g.translate(i * c.width, j * c.height); fn(g); g.restore(); }
+    return c;
+  }
+  function tile(bg, fn) { var c = mk(600, 600), g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 600, 600); return wrapDraw(c, fn); }
+  function at(g, x, y, r, fn) { g.save(); g.translate(x, y); g.rotate(r); fn(); g.restore(); }
+  function leaf(g, x, y, r, len, w, col, vein) {
+    at(g, x, y, r, function () {
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * .4, -w, len, 0); g.quadraticCurveTo(len * .4, w, 0, 0); g.fill();
+      if (vein) { g.strokeStyle = vein; g.lineWidth = 1.5; g.beginPath(); g.moveTo(0, 0); g.lineTo(len * .9, 0); g.stroke(); }
+    });
+  }
+  function frond(g, x, y, r, len, col, stem) {
+    at(g, x, y, r, function () {
+      g.strokeStyle = stem; g.lineWidth = 3; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(len * .5, -len * .12, len, 0); g.stroke();
+      for (var i = 1; i <= 15; i++) {
+        var t = i / 15, px = t * len, py = -len * .24 * t * (1 - t), l = len * .42 * Math.sin(Math.PI * (.16 + t * .74));
+        leaf(g, px, py, -.95 + t * .5, l, l * .13, col); leaf(g, px, py, .95 - t * .5, l, l * .13, col);
+      }
+    });
+  }
+  function bloom(g, x, y, s, cols) {
+    at(g, x, y, s, function () {
+      cols.forEach(function (col, k) {
+        var R = s * (1 - k * .21), n = 7 - k;
+        for (var i = 0; i < n; i++) at(g, 0, 0, i / n * Math.PI * 2 + k * .5, function () {
+          g.fillStyle = col; g.beginPath(); g.ellipse(R * .55, 0, R * .5, R * .42, 0, 0, 7); g.fill();
+          g.strokeStyle = 'rgba(60,10,25,.16)'; g.lineWidth = 1.5; g.stroke();
+        });
+      });
+      g.fillStyle = '#E3B65B'; for (var i = 0; i < 9; i++) { g.beginPath(); g.arc(Math.cos(i * 2.4) * s * .1, Math.sin(i * 2.4) * s * .1, s * .035, 0, 7); g.fill(); }
+    });
+  }
+  function lemon(g, x, y, r, s) {
+    at(g, x, y, r, function () {
+      var f = g.createRadialGradient(-s * .2, -s * .2, s * .1, 0, 0, s); f.addColorStop(0, '#FBDD62'); f.addColorStop(1, '#E9B227');
+      g.fillStyle = f; g.beginPath(); g.moveTo(-s * 1.08, 0); g.bezierCurveTo(-s * .8, -s * .95, s * .8, -s * .95, s * 1.12, 0); g.bezierCurveTo(s * .8, s * .95, -s * .8, s * .95, -s * 1.08, 0); g.fill();
+    });
+  }
+  var DESIGNS = [
+    { name: 'Palm leaves', size: 34, make: function () { return tile('#F5EFE2', function (g) {
+      frond(g, 40, 330, -.75, 330, '#B9C8A9', '#A3B592'); frond(g, 560, 600, -2.2, 330, '#8FA886', '#7B9673'); frond(g, 330, 610, -1.1, 300, '#5F8064', '#4E6E54'); frond(g, 300, 20, .5, 290, '#7F9C79', '#6C8967'); frond(g, 20, 60, 1.2, 260, '#A9BC9B', '#94A986'); frond(g, 590, 300, 2.5, 270, '#6B8C6C', '#597A5D'); }); } },
+    { name: 'Lemon grove', size: 28, make: function () { return tile('#FBF7EC', function (g) {
+      [[130, 140, .4], [430, 110, 2.3], [290, 330, 1.1], [90, 460, 2.6], [500, 440, .2], [320, 560, 1.9]].forEach(function (p, i) {
+        [-.9, .1, 1.1, 2.6, 3.6].forEach(function (a, k) { leaf(g, p[0] + Math.cos(p[2] + a) * 18, p[1] + Math.sin(p[2] + a) * 18, p[2] + a, 100 - k * 6, 24, k % 2 ? '#5D8052' : '#7D9C68', 'rgba(255,255,255,.35)'); });
+        lemon(g, p[0], p[1], p[2], i % 2 ? 40 : 46); }); }); } },
+    { name: 'Moody floral', size: 48, make: function () { return tile('#16211F', function (g) {
+      [[150, 150], [450, 230], [230, 450], [540, 520]].forEach(function (p, i) { for (var k = 0; k < 7; k++) leaf(g, p[0], p[1], k * .9 + i, 165, 34, k % 2 ? '#2F4A3C' : '#46614A', 'rgba(255,255,255,.12)'); });
+      bloom(g, 150, 150, 112, ['#8E3B4B', '#B25566', '#CE7F88', '#E3A9A6']); bloom(g, 450, 230, 92, ['#C98A78', '#DDA791', '#EBC5AF', '#F4DDCB']); bloom(g, 230, 450, 100, ['#C98A78', '#DDA791', '#EBC5AF', '#F4DDCB']); bloom(g, 535, 525, 82, ['#8E3B4B', '#B25566', '#CE7F88', '#E3A9A6']); }); } },
+    { name: 'Coastal waves', size: 20, make: function () { var c = mk(600, 600), g = c.getContext('2d'); g.fillStyle = '#F4F1EA'; g.fillRect(0, 0, 600, 600);
+      for (var row = -1; row <= 9; row++) for (var i = -1; i <= 3; i++) { var x = i * 300 + (row & 1 ? 150 : 0), y = row * 75 + 75;
+        [150, 122, 94, 66, 38].forEach(function (R, k) { g.fillStyle = k % 2 ? '#F4F1EA' : '#3F7186'; g.beginPath(); g.arc(x, y, R - 3, Math.PI, 0); g.fill(); }); } return c; } },
+    { name: 'Sage stripe', size: 22, make: function () { var c = mk(600, 600), g = c.getContext('2d'); g.fillStyle = '#F6F1E6'; g.fillRect(0, 0, 600, 600); g.fillStyle = '#A9B89D'; g.fillRect(0, 0, 300, 600); g.fillStyle = '#C2A15A'; g.fillRect(318, 0, 7, 600); g.fillRect(575, 0, 7, 600); return c; } },
+    { name: 'Beach sunset', mural: true, size: 60, make: function () { var c = mk(1200, 800), g = c.getContext('2d'), f = g.createLinearGradient(0, 0, 0, 520);
+      [[0, '#5E6E9E'], [.35, '#C98BA0'], [.65, '#F2A777'], [1, '#FCD79A']].forEach(function (s) { f.addColorStop(s[0], s[1]); }); g.fillStyle = f; g.fillRect(0, 0, 1200, 520);
+      for (var i = 0; i < 16; i++) { g.fillStyle = 'rgba(255,225,205,' + (.08 + (i % 4) * .04) + ')'; g.beginPath(); g.ellipse((i * 283) % 1200, 70 + (i * 61) % 330, 170 + (i % 3) * 60, 11 + (i % 4) * 5, 0, 0, 7); g.fill(); }
+      var h = g.createRadialGradient(760, 470, 30, 760, 470, 330); h.addColorStop(0, 'rgba(255,240,190,.95)'); h.addColorStop(1, 'rgba(255,220,160,0)'); g.fillStyle = h; g.fillRect(400, 100, 800, 420);
+      g.fillStyle = '#FFF3CF'; g.beginPath(); g.arc(760, 470, 62, 0, 7); g.fill();
+      f = g.createLinearGradient(0, 520, 0, 720); f.addColorStop(0, '#E9A583'); f.addColorStop(1, '#4F7C8C'); g.fillStyle = f; g.fillRect(0, 520, 1200, 200);
+      for (i = 0; i < 46; i++) { g.fillStyle = i % 2 ? 'rgba(255,240,205,.5)' : 'rgba(255,255,255,.2)'; var yy = 526 + i * 4; g.fillRect((i % 2 ? 760 : (i * 397) % 1200) - 20 - (i * 37) % 90, yy, 40 + (i * 53) % 130, 2); }
+      g.fillStyle = '#E8CFA8'; g.beginPath(); g.moveTo(0, 700); g.quadraticCurveTo(500, 650, 1200, 725); g.lineTo(1200, 800); g.lineTo(0, 800); g.fill();
+      [[150, 730, 350, 30], [250, 740, 260, -26]].forEach(function (p) { g.strokeStyle = '#33403F'; g.lineWidth = 13; g.beginPath(); g.moveTo(p[0], p[1]); g.quadraticCurveTo(p[0] - p[3], p[1] - p[2] * .5, p[0] + p[3], p[1] - p[2]); g.stroke();
+        for (var k = 0; k < 9; k++) frond(g, p[0] + p[3], p[1] - p[2], k * .7 + .15, 145, '#33403F', '#33403F'); }); return c; } }
+  ];
+  function art(d) { return d.art || (d.art = d.make()); }
+
+  /* ---------- geometry ---------- */
+  function squareToQuad(q) {
+    var x0 = q[0][0], y0 = q[0][1], x1 = q[1][0], y1 = q[1][1], x2 = q[2][0], y2 = q[2][1], x3 = q[3][0], y3 = q[3][1];
+    var dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1;
+    var g = (sx * dy2 - dx2 * sy) / d, h = (dx1 * sy - sx * dy1) / d;
+    return [x1 - x0 + g * x1, x3 - x0 + h * x3, x0, y1 - y0 + g * y1, y3 - y0 + h * y3, y0, g, h, 1];
+  }
+  function invert(m) {
+    var a = m[0], b = m[1], c = m[2], d = m[3], e = m[4], f = m[5], g = m[6], h = m[7], i = m[8];
+    return [e * i - f * h, c * h - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d];
+  }
+  function convex(q) {
+    for (var i = 0; i < 4; i++) { var a = q[i], b = q[(i + 1) % 4], c = q[(i + 2) % 4]; if ((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) < .0015) return false; }
+    return true;
+  }
+  function px(q) { return q.map(function (p) { return [p[0] * S.w, p[1] * S.h]; }); }
+  function dist(a, b) { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+
+  /* ---------- drawing the wallpaper ---------- */
+  function sheet(W, H) {
+    var d = S.design, a = art(d), c = mk(W, H), g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+    if (S.mural) { var s = Math.max(c.width / a.width, c.height / a.height); g.drawImage(a, (c.width - a.width * s) / 2, (c.height - a.height * s) / 2, a.width * s, a.height * s); return c; }
+    var tw = Math.max(8, Math.round(c.width * S.size / 100)), th = Math.max(8, Math.round(tw * a.height / a.width)), t = mk(tw, th), src = a;
+    while (src.width > tw * 2) { var half = mk(src.width / 2, src.height / 2); half.getContext('2d').drawImage(src, 0, 0, half.width, half.height); src = half; }
+    var tg = t.getContext('2d'); tg.imageSmoothingQuality = 'high'; tg.drawImage(src, 0, 0, tw, th);
+    g.fillStyle = g.createPattern(t, 'repeat'); g.translate(Math.round((c.width - tw) / 2) % tw, 0); g.fillRect(-c.width, 0, c.width * 3, c.height); return c;
+  }
+  function wallLight() { // typical wall brightness, so shadows and sunlight carry over
+    var v = [], q = px(S.quad), m = squareToQuad(q);
+    for (var i = 1; i < 30; i++) for (var j = 1; j < 30; j++) { var u = i / 30, t = j / 30, w = m[6] * u + m[7] * t + 1, x = Math.round((m[0] * u + m[1] * t + m[2]) / w), y = Math.round((m[3] * u + m[4] * t + m[5]) / w);
+      if (x >= 0 && y >= 0 && x < S.w && y < S.h && S.maskPx[(y * S.w + x) * 4 + 3] < 128) v.push(S.lum[y * S.w + x]); }
+    v.sort(function (a, b) { return a - b; }); return Math.max(30, v[Math.floor(v.length * .65)] || 180);
+  }
+  function paper() {
+    var q = px(S.quad), out = S.out, og = out.getContext('2d'); og.drawImage(S.photo, 0, 0);
+    if (!convex(S.quad)) return;
+    var W = Math.min(1500, Math.max(20, (dist(q[0], q[1]) + dist(q[3], q[2])) / 2)), H = Math.min(1500, Math.max(20, (dist(q[0], q[3]) + dist(q[1], q[2])) / 2));
+    var sh = sheet(W, H), sw = sh.width, shh = sh.height, T = sh.getContext('2d').getImageData(0, 0, sw, shh).data;
+    var m = invert(squareToQuad(q)), xs = q.map(function (p) { return p[0]; }), ys = q.map(function (p) { return p[1]; });
+    var x0 = clamp(Math.floor(Math.min.apply(0, xs)), 0, S.w - 1), x1 = clamp(Math.ceil(Math.max.apply(0, xs)), x0 + 1, S.w), y0 = clamp(Math.floor(Math.min.apply(0, ys)), 0, S.h - 1), y1 = clamp(Math.ceil(Math.max.apply(0, ys)), y0 + 1, S.h);
+    var id = og.getImageData(x0, y0, x1 - x0, y1 - y0), D = id.data, M = S.maskPx, L = S.lum, ref = wallLight(), k = 0;
+    for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++, k += 4) {
+      var X = x + .5, Y = y + .5, z = m[6] * X + m[7] * Y + m[8], u = (m[0] * X + m[1] * Y + m[2]) / z * sw, v = (m[3] * X + m[4] * Y + m[5]) / z * shh;
+      var e = Math.min(u, v, sw - u, shh - v) + .5; if (!(e > 0)) continue;
+      var pi = y * S.w + x, al = (e < 1 ? e : 1) * (1 - M[pi * 4 + 3] / 255); if (al <= 0) continue;
+      u = clamp(u - .5, 0, sw - 1.001); v = clamp(v - .5, 0, shh - 1.001);
+      var ui = u | 0, vi = v | 0, fu = u - ui, fv = v - vi, a = (vi * sw + ui) * 4, b = a + (ui + 1 < sw ? 4 : 0), c = a + (vi + 1 < shh ? sw * 4 : 0), d = c + b - a;
+      var s = clamp(L[pi] / ref, .3, 1.28); s = 1 + (s - 1) * .85;
+      for (var n = 0; n < 3; n++) { var p = ((T[a + n] * (1 - fu) + T[b + n] * fu) * (1 - fv) + (T[c + n] * (1 - fu) + T[d + n] * fu) * fv) * s * .97; D[k + n] = D[k + n] * (1 - al) + (p > 255 ? 255 : p) * al; }
+    }
+    og.putImageData(id, x0, y0);
+  }
+  function show() {
+    ctx.globalAlpha = 1; ctx.drawImage(S.photo, 0, 0);
+    if (step === 3) { var sx = Math.round(S.split * S.w); if (sx < S.w) ctx.drawImage(S.out, sx, 0, S.w - sx, S.h, sx, 0, S.w - sx, S.h); }
+    else { ctx.globalAlpha = step === 0 ? .72 : 1; ctx.drawImage(S.out, 0, 0); ctx.globalAlpha = 1; }
+  }
+  function redraw() { if (queued || !S) return; queued = true; requestAnimationFrame(function () { queued = false; if (S) { paper(); show(); place(); } }); }
+  function place() {
+    corners.forEach(function (c, i) { c.style.left = S.quad[i][0] * 100 + '%'; c.style.top = S.quad[i][1] * 100 + '%'; });
+    $('t-lines').firstElementChild.setAttribute('points', S.quad.map(function (p) { return p[0] * 100 + ',' + p[1] * 100; }).join(' '));
+    $('t-split').style.left = S.split * 100 + '%'; $('t-split').setAttribute('aria-valuenow', Math.round(S.split * 100));
+  }
+
+  /* ---------- finding furniture: grow outward from the wall colour ---------- */
+  function findFurniture() {
+    var w = Math.min(560, S.w), h = Math.round(S.h * w / S.w), c = mk(w, h), g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(S.photo, 0, 0, w, h);
+    var P = g.getImageData(0, 0, w, h).data, m = mk(w, h), mg = m.getContext('2d'), N = w * h, i, x, y;
+    mg.beginPath(); S.quad.forEach(function (p, k) { mg[k ? 'lineTo' : 'moveTo'](p[0] * w, p[1] * h); }); mg.closePath(); mg.fill();
+    var inQ = mg.getImageData(0, 0, w, h).data, Lm = new Float32Array(N), A = new Float32Array(N), B = new Float32Array(N), hist = {}, best = null;
+    for (i = 0; i < N; i++) { var r = P[i * 4], gr = P[i * 4 + 1], b = P[i * 4 + 2], l = .3 * r + .59 * gr + .11 * b; Lm[i] = l; A[i] = (r - gr) / (l + 25) * 160; B[i] = (gr - b) / (l + 25) * 160;
+      if (inQ[i * 4 + 3] > 128) { var wt = 1.6 - (i / w | 0) / h, key = [Math.round(l / 14), Math.round(A[i] / 7), Math.round(B[i] / 7)].join(); hist[key] = (hist[key] || 0) + wt; if (!best || hist[key] > hist[best]) best = key; } }
+    if (!best) return null;
+    var bk = best.split(',').map(Number), rl = bk[0] * 14, ra = bk[1] * 7, rb = bk[2] * 7, wall = new Uint8Array(N), Q = [];
+    function near(j, t) { return Math.hypot(A[j] - ra, B[j] - rb) < t; }
+    for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128 && near(i, 8) && Math.abs(Lm[i] - rl) < 9) { wall[i] = 1; Q.push(i); }
+    while (Q.length) { i = Q.pop(); x = i % w; y = i / w | 0;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var X = x + d[0], Y = y + d[1], j = Y * w + X; if (X < 0 || Y < 0 || X >= w || Y >= h || wall[j] || inQ[j * 4 + 3] < 128) return;
+        if (Math.abs(Lm[j] - Lm[i]) < 5 && Math.abs(A[j] - A[i]) + Math.abs(B[j] - B[i]) < 9 && near(j, 20) && Math.abs(Lm[j] - rl) < 75) { wall[j] = 1; Q.push(j); } }); }
+    // drop specks, and pillows or sheets that only happen to match the wall colour
+    var inside = 0; for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128) inside++;
+    [0, 1].forEach(function (val) { var seen = new Uint8Array(N); for (var s = 0; s < N; s++) { if (seen[s] || wall[s] !== val || inQ[s * 4 + 3] < 128) continue; var st = [s], all = [s]; seen[s] = 1;
+      while (st.length) { var q = st.pop(), qx = q % w; [q + 1, q - 1, q + w, q - w].forEach(function (j) { if (j < 0 || j >= N || seen[j] || wall[j] !== val || inQ[j * 4 + 3] < 128 || Math.abs(j % w - qx) > 1) return; seen[j] = 1; st.push(j); all.push(j); }); }
+      if (all.length < inside * (val ? .04 : .004)) all.forEach(function (j) { wall[j] = 1 - val; }); } });
+    var out = mg.createImageData(w, h), cov = 0, tot = 0; for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128) { tot++; if (!wall[i]) { cov++; out.data[i * 4 + 3] = 255; } }
+    if (cov > tot * .8) return null; // not a plain wall: leave it to the brush
+    mg.putImageData(out, 0, 0); return m;
+  }
+  function rebuildMask() {
+    var g = S.mask.getContext('2d'); g.clearRect(0, 0, S.w, S.h);
+    if (S.auto) { g.imageSmoothingQuality = 'high'; g.drawImage(S.auto, 0, 0, S.w, S.h); }
+    S.strokes.forEach(function (s) { s.pts.forEach(function (p, i) { dab(g, s, s.pts[i - 1] || p, p); }); });
+    readMask(); $('t-undo').disabled = !S.strokes.length;
+  }
+  function readMask() { S.maskPx = S.mask.getContext('2d').getImageData(0, 0, S.w, S.h).data; }
+  function dab(g, s, a, b) { g.save(); g.globalCompositeOperation = s.out ? 'source-over' : 'destination-out'; g.lineCap = 'round'; g.lineWidth = s.r * 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] + .01, b[1]); g.stroke(); g.restore(); }
+  function autoMask() { S.auto = findFurniture(); S.autoQuad = JSON.stringify(S.quad); rebuildMask(); }
+
+  /* ---------- loading pictures ---------- */
+  function load(src, max, done) {
+    var im = new Image(), url = typeof src === 'string' ? src : URL.createObjectURL(src);
+    im.onload = function () { var s = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)); if (!im.naturalWidth) return im.onerror(); var c = mk(im.naturalWidth * s, im.naturalHeight * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); if (url !== src) URL.revokeObjectURL(url); done(c); };
+    im.onerror = function () { say("That picture didn't open. Try a JPG or PNG, or take a screenshot of it and use that."); };
+    im.src = url;
+  }
+  function begin(photo, quad) {
+    say(''); var w = photo.width, h = photo.height, d = S ? S.design : DESIGNS[0];
+    S = { photo: photo, w: w, h: h, quad: quad || [[.12, .1], [.88, .1], [.88, .78], [.12, .78]], design: d, size: d.size, mural: !!d.mural, split: .5, strokes: [], auto: null, mask: mk(w, h), out: mk(w, h) };
+    S.mask.getContext('2d', { willReadFrequently: true }); S.out.getContext('2d', { willReadFrequently: true });
+    var sm = mk(w / 5, h / 5), b = mk(w, h), g = b.getContext('2d'); sm.getContext('2d').drawImage(photo, 0, 0, sm.width, sm.height); g.imageSmoothingQuality = 'high'; g.drawImage(sm, 0, 0, w, h);
+    var P = g.getImageData(0, 0, w, h).data; S.lum = new Float32Array(w * h); for (var i = 0; i < w * h; i++) S.lum[i] = .3 * P[i * 4] + .59 * P[i * 4 + 1] + .11 * P[i * 4 + 2];
+    view.width = w; view.height = h; rebuildMask(); $('t-start').hidden = true; $('t-app').hidden = false; $('t-result').hidden = true; syncDesign(); go(0);
+  }
+  function openFile(f) { if (f) load(f, MAX, function (c) { begin(c); }); }
+  $('t-photo').addEventListener('change', function () { openFile(this.files[0]); this.value = ''; });
+  $('t-sample').addEventListener('click', function () { load(SAMPLE, MAX, function (c) { begin(c, [[.2, 0], [1, 0], [1, .8], [.2, .8]]); S.strokes.push({ out: true, r: S.w * .055, pts: [[S.w * .285, S.h * .55], [S.w * .29, S.h * .59]] }); rebuildMask(); }); });
+  ['dragover', 'dragleave', 'drop'].forEach(function (n) { $('t-start').addEventListener(n, function (e) { e.preventDefault(); this.classList.toggle('over', n === 'dragover'); if (n === 'drop') openFile(e.dataTransfer.files[0]); }); });
+  $('t-over').addEventListener('click', function () { $('t-app').hidden = true; $('t-result').hidden = true; $('t-start').hidden = false; S = null; say(''); });
+
+  /* ---------- steps ---------- */
+  var NEXT = ['Next: pick a design', 'Next: touch up', 'Next: compare'];
+  function go(n) {
+    step = n; if (n > 0 && S.autoQuad !== JSON.stringify(S.quad)) autoMask();
+    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === n); }); panels.forEach(function (p, i) { p.hidden = i !== n; });
+    corners.forEach(function (c) { c.hidden = n !== 0; }); $('t-lines').style.display = n ? 'none' : ''; ['t-split', 't-tagl', 't-tagr'].forEach(function (i) { $(i).hidden = n !== 3; });
+    stage.classList.toggle('erase', n === 2); stage.classList.toggle('compare', n === 3);
+    $('t-next').hidden = n === 3; $('t-next').textContent = NEXT[n] || ''; if (n !== 3) $('t-result').hidden = true; redraw();
+    if ($('t-app').getBoundingClientRect().top < 60) $('t-app').scrollIntoView({ block: 'start' });
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+  $('t-next').addEventListener('click', function () { go(step + 1); });
+
+  /* ---------- corners ---------- */
+  function pos(e) { var r = view.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; }
+  function setCorner(i, x, y) { var old = S.quad[i]; S.quad[i] = [clamp(x, 0, 1), clamp(y, 0, 1)]; if (!convex(S.quad)) S.quad[i] = old; redraw(); }
+  function loupe(i) {
+    var l = $('t-loupe'), g = l.getContext('2d'), x = S.quad[i][0] * S.w, y = S.quad[i][1] * S.h, r = S.w * .055; l.hidden = false; l.style.left = S.quad[i][0] < .5 ? 'auto' : '10px'; l.style.right = S.quad[i][0] < .5 ? '10px' : 'auto';
+    g.fillStyle = '#222'; g.fillRect(0, 0, 224, 224); g.drawImage(S.photo, x - r, y - r, r * 2, r * 2, 0, 0, 224, 224); g.strokeStyle = '#C2A15A'; g.lineWidth = 4; g.beginPath(); g.moveTo(112, 72); g.lineTo(112, 152); g.moveTo(72, 112); g.lineTo(152, 112); g.stroke();
+  }
+  corners.forEach(function (c, i) {
+    var grab = null;
+    c.addEventListener('pointerdown', function (e) { var p = pos(e); grab = [S.quad[i][0] - p[0], S.quad[i][1] - p[1]]; c.setPointerCapture(e.pointerId); loupe(i); e.stopPropagation(); });
+    c.addEventListener('pointermove', function (e) { if (!grab) return; var p = pos(e); setCorner(i, p[0] + grab[0], p[1] + grab[1]); loupe(i); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { c.addEventListener(n, function () { grab = null; $('t-loupe').hidden = true; }); });
+    c.addEventListener('keydown', function (e) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); setCorner(i, S.quad[i][0] + d[0] * .008, S.quad[i][1] + d[1] * .008); });
+  });
+
+  /* ---------- brush and compare, on the picture itself ---------- */
+  var drag = null;
+  function split(x) { S.split = clamp(x, 0, 1); show(); place(); }
+  stage.addEventListener('pointerdown', function (e) {
+    if (!S || step < 2) return; var p = pos(e); stage.setPointerCapture(e.pointerId);
+    if (step === 3) { drag = true; split(p[0]); return; }
+    drag = { out: brushOut, r: S.w * $('t-bsize').value / 100, pts: [[p[0] * S.w, p[1] * S.h]] }; S.strokes.push(drag); dab(S.mask.getContext('2d'), drag, drag.pts[0], drag.pts[0]); readMask(); $('t-undo').disabled = false; redraw();
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!drag || !S) return; var p = pos(e); if (step === 3) { split(p[0]); return; }
+    var a = drag.pts[drag.pts.length - 1], b = [p[0] * S.w, p[1] * S.h]; drag.pts.push(b); dab(S.mask.getContext('2d'), drag, a, b);
+    if (!queued) readMask(); redraw();
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { stage.addEventListener(n, function () { if (drag && drag.pts) { readMask(); redraw(); } drag = null; }); });
+  $('t-split').addEventListener('keydown', function (e) { var d = { ArrowLeft: -.04, ArrowRight: .04 }[e.key]; if (d) { e.preventDefault(); split(S.split + d); } });
+  [].forEach.call($('t-brush').children, function (b, i) { b.setAttribute('aria-pressed', i === 0); b.addEventListener('click', function () { brushOut = i === 0; [].forEach.call($('t-brush').children, function (o, j) { o.setAttribute('aria-pressed', i === j); }); }); });
+  $('t-undo').addEventListener('click', function () { S.strokes.pop(); rebuildMask(); redraw(); });
+  $('t-auto').addEventListener('click', function () { S.strokes = []; autoMask(); redraw(); });
+  $('t-clear').addEventListener('click', function () { S.strokes = []; S.auto = null; rebuildMask(); redraw(); });
+
+  /* ---------- designs ---------- */
+  function drawDesigns() {
+    var box = $('t-designs'); box.textContent = '';
+    (own ? [own] : []).concat(DESIGNS).forEach(function (d) {
+      var b = document.createElement('button'), c = mk(200, 150), a = art(d), s = Math.max(200 / a.width, 150 / a.height); b.type = 'button';
+      c.getContext('2d').drawImage(a, (200 - a.width * s) / 2, (150 - a.height * s) / 2, a.width * s, a.height * s); b.appendChild(c); b.appendChild(document.createTextNode(d.name)); b._d = d;
+      b.addEventListener('click', function () { pick(d); }); box.appendChild(b);
+    });
+  }
+  function pick(d) { S.design = d; S.size = d.size; S.mural = !!d.mural; syncDesign(); redraw(); }
+  function syncDesign() {
+    if (!$('t-designs').children.length) drawDesigns();
+    [].forEach.call($('t-designs').children, function (b) { b.setAttribute('aria-pressed', b._d === S.design); });
+    [].forEach.call($('t-mode').children, function (b, i) { b.setAttribute('aria-pressed', (i === 1) === S.mural); });
+    $('t-sizebox').hidden = S.mural; $('t-size').value = S.size;
+  }
+  $('t-own').addEventListener('change', function () { var f = this.files[0]; this.value = ''; if (f) load(f, 1400, function (c) { say(''); own = { name: 'Your wallpaper', art: c, size: 40 }; drawDesigns(); pick(own); }); });
+  [].forEach.call($('t-mode').children, function (b, i) { b.addEventListener('click', function () { S.mural = i === 1; syncDesign(); redraw(); }); });
+  $('t-size').addEventListener('input', function () { S.size = +this.value; redraw(); });
+
+  /* ---------- saving ---------- */
+  var blob = null, link = '';
+  $('t-save').addEventListener('click', function () {
+    paper(); var side = S.w >= S.h * 1.1, gap = 12, bar = Math.round(Math.max(56, S.w * .07)), c = side ? mk(S.w, S.h * 2 + gap + bar) : mk(S.w * 2 + gap, S.h + bar), g = c.getContext('2d'), f = bar * .34;
+    g.fillStyle = '#FAF3EC'; g.fillRect(0, 0, c.width, c.height); g.drawImage(S.photo, 0, 0); g.drawImage(S.out, side ? 0 : S.w + gap, side ? S.h + gap : 0);
+    g.font = '600 ' + f + 'px Montserrat, sans-serif'; g.textBaseline = 'middle';
+    [['Before', 0, 0], ['After', side ? 0 : S.w + gap, side ? S.h + gap : 0]].forEach(function (t) { var w = g.measureText(t[0]).width + f * 1.4; g.fillStyle = '#1C3629'; g.fillRect(t[1] + f * .6, t[2] + f * .6, w, f * 2); g.fillStyle = '#fff'; g.fillText(t[0], t[1] + f * 1.3, t[2] + f * 1.65); });
+    g.fillStyle = '#1C3629'; g.fillText('Wall Theory Studio · (918) 928-5799', f, c.height - bar * .64); g.font = '500 ' + f * .72 + 'px Montserrat, sans-serif'; g.fillStyle = '#66706A'; g.fillText('Preview only. Actual color, scale and fit may vary.', f, c.height - bar * .24);
+    c.toBlob(function (b) {
+      if (!b) { say("We couldn't make the picture. Take a screenshot instead."); return; }
+      blob = b; if (link) URL.revokeObjectURL(link); link = URL.createObjectURL(b); $('t-out').src = link; $('t-down').href = link;
+      var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [new File([b], 'my-wall-preview.jpg', { type: 'image/jpeg' })] })); } catch (e) {}
+      $('t-share').hidden = !can; $('t-result').hidden = false; $('t-result').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('t-result').focus({ preventScroll: true });
+    }, 'image/jpeg', .88);
+  });
+  $('t-share').addEventListener('click', function () { try { navigator.share({ files: [new File([blob], 'my-wall-preview.jpg', { type: 'image/jpeg' })] }).catch(function (e) { if (e.name !== 'AbortError') say('Sharing is blocked here. Press and hold the picture to save it instead.'); }); } catch (e) { say('Sharing is blocked here. Press and hold the picture to save it instead.'); } });
+})();
+</script>
+
+</body>
+</html>
