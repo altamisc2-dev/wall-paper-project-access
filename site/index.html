@@ -703,18 +703,22 @@
     for (i = 0; i < N; i++) { var r = P[i * 4], gr = P[i * 4 + 1], b = P[i * 4 + 2], l = .3 * r + .59 * gr + .11 * b; Lm[i] = l; A[i] = (r - gr) / (l + 25) * 160; B[i] = (gr - b) / (l + 25) * 160;
       if (inQ[i * 4 + 3] > 128) { var wt = 1.6 - (i / w | 0) / h, key = [Math.round(l / 14), Math.round(A[i] / 7), Math.round(B[i] / 7)].join(); hist[key] = (hist[key] || 0) + wt; if (!best || hist[key] > hist[best]) best = key; } }
     if (!best) return null;
-    var bk = best.split(',').map(Number), rl = bk[0] * 14, ra = bk[1] * 7, rb = bk[2] * 7, wall = new Uint8Array(N), Q = [];
+    var bk = best.split(',').map(Number), rl = bk[0] * 14, ra = bk[1] * 7, rb = bk[2] * 7, wall = new Uint8Array(N), Q = [], head = 0, rL = new Float32Array(N), rA = new Float32Array(N), rB = new Float32Array(N);
     function near(j, t) { return Math.hypot(A[j] - ra, B[j] - rb) < t; }
-    for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128 && near(i, 8) && Math.abs(Lm[i] - rl) < 9) { wall[i] = 1; Q.push(i); }
-    while (Q.length) { i = Q.pop(); x = i % w; y = i / w | 0;
+    for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128 && near(i, 8) && Math.abs(Lm[i] - rl) < 9) { wall[i] = 1; rL[i] = Lm[i]; rA[i] = A[i]; rB[i] = B[i]; Q.push(i); }
+    // each step compares with the wall just behind it, so lamplight and shadows can fade across the wall
+    while (head < Q.length) { i = Q[head++]; x = i % w; y = i / w | 0;
       [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var X = x + d[0], Y = y + d[1], j = Y * w + X; if (X < 0 || Y < 0 || X >= w || Y >= h || wall[j] || inQ[j * 4 + 3] < 128) return;
-        if (Math.abs(Lm[j] - Lm[i]) < 5 && Math.abs(A[j] - A[i]) + Math.abs(B[j] - B[i]) < 9 && near(j, 20) && Math.abs(Lm[j] - rl) < 75) { wall[j] = 1; Q.push(j); } }); }
+        if (Math.abs(Lm[j] - Lm[i]) < 5 && Math.abs(A[j] - A[i]) + Math.abs(B[j] - B[i]) < 9 && Math.abs(Lm[j] - rL[i]) < 11 && Math.hypot(A[j] - rA[i], B[j] - rB[i]) < 9 && near(j, 75)) {
+          wall[j] = 1; rL[j] = rL[i] * .88 + Lm[j] * .12; rA[j] = rA[i] * .88 + A[j] * .12; rB[j] = rB[i] * .88 + B[j] * .12; Q.push(j); } }); }
     // drop specks, and pillows or sheets that only happen to match the wall colour
     var inside = 0; for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128) inside++;
     [0, 1].forEach(function (val) { var seen = new Uint8Array(N); for (var s = 0; s < N; s++) { if (seen[s] || wall[s] !== val || inQ[s * 4 + 3] < 128) continue; var st = [s], all = [s]; seen[s] = 1;
       while (st.length) { var q = st.pop(), qx = q % w; [q + 1, q - 1, q + w, q - w].forEach(function (j) { if (j < 0 || j >= N || seen[j] || wall[j] !== val || inQ[j * 4 + 3] < 128 || Math.abs(j % w - qx) > 1) return; seen[j] = 1; st.push(j); all.push(j); }); }
       if (all.length < inside * (val ? .04 : .004)) all.forEach(function (j) { wall[j] = 1 - val; }); } });
     var out = mg.createImageData(w, h), cov = 0, tot = 0; for (i = 0; i < N; i++) if (inQ[i * 4 + 3] > 128) { tot++; if (!wall[i]) { cov++; out.data[i * 4 + 3] = 255; } }
+    // carry furniture a little past the marked edge, so no thin line of wallpaper is left there
+    for (i = 0; i < N; i++) if (inQ[i * 4 + 3] <= 128) for (y = -2; y < 3; y++) for (x = -2; x < 3; x++) { var e = i + y * w + x; if (e >= 0 && e < N && Math.abs(e % w - i % w) < 3 && inQ[e * 4 + 3] > 128 && !wall[e]) out.data[i * 4 + 3] = 255; }
     if (cov > tot * .8) return null; // not a plain wall: leave it to the brush
     mg.putImageData(out, 0, 0); return m;
   }
